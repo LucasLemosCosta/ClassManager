@@ -5,31 +5,11 @@ namespace Models
     public class Student
     {
         
-        public string Name
-        {
-            get; 
-            private set
-            {
-                if (value == "")
-                {
-                    throw new ArgumentException("Nome Invalido");
-                }
-            }
-        }
-        public string ClassRoom
-        {
-            get;
-            private set
-            {
-                if (value == "")
-                {
-                    throw new ArgumentException("Nome Invalido");
-                }
-            }
-        }
-
+        public string Name{get; private set;}
+        public string ClassRoom{get; private set;}
         private int[] grade = new int[4];
 
+        
         public Student(string name, string classroom)
         {
             this.Name = name;

@@ -1,0 +1,14 @@
+/home/lucaslemos/Documents/csharp/SalaDeAula/bin/Debug/net10.0/SalaDeAula
+/home/lucaslemos/Documents/csharp/SalaDeAula/bin/Debug/net10.0/SalaDeAula.deps.json
+/home/lucaslemos/Documents/csharp/SalaDeAula/bin/Debug/net10.0/SalaDeAula.runtimeconfig.json
+/home/lucaslemos/Documents/csharp/SalaDeAula/bin/Debug/net10.0/SalaDeAula.dll
+/home/lucaslemos/Documents/csharp/SalaDeAula/bin/Debug/net10.0/SalaDeAula.pdb
+/home/lucaslemos/Documents/csharp/SalaDeAula/obj/Debug/net10.0/SalaDeAula.GeneratedMSBuildEditorConfig.editorconfig
+/home/lucaslemos/Documents/csharp/SalaDeAula/obj/Debug/net10.0/SalaDeAula.AssemblyInfoInputs.cache
+/home/lucaslemos/Documents/csharp/SalaDeAula/obj/Debug/net10.0/SalaDeAula.AssemblyInfo.cs
+/home/lucaslemos/Documents/csharp/SalaDeAula/obj/Debug/net10.0/SalaDeAula.csproj.CoreCompileInputs.cache
+/home/lucaslemos/Documents/csharp/SalaDeAula/obj/Debug/net10.0/SalaDeAula.dll
+/home/lucaslemos/Documents/csharp/SalaDeAula/obj/Debug/net10.0/refint/SalaDeAula.dll
+/home/lucaslemos/Documents/csharp/SalaDeAula/obj/Debug/net10.0/SalaDeAula.pdb
+/home/lucaslemos/Documents/csharp/SalaDeAula/obj/Debug/net10.0/SalaDeAula.genruntimeconfig.cache
+/home/lucaslemos/Documents/csharp/SalaDeAula/obj/Debug/net10.0/ref/SalaDeAula.dll
