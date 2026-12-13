@@ -8,13 +8,19 @@ namespace Program
     {
         public static void Main(string[] args)
         {
+            Manager manager = new Manager();
             List<Classroom> classrooms = new List<Classroom>();
             string option = "";
             Console.WriteLine("================================================================================");
             Console.WriteLine("Como utilizar o Programa");
             Console.WriteLine("Digite a letra dentro das [] para selecionar a opção \n Ex: [S]im digite s ou S");
-            Console.WriteLine("================================================================================");
 
+            while(true)
+            {
+                manager.MainPage(classrooms);
+            }
+
+            /*
             while (true)
             {
                 //! Adicionar uma nova sala 
@@ -144,6 +150,7 @@ namespace Program
 
 
             }
+            */
         }
     }
 }
