@@ -12,3 +12,4 @@
 /home/lucaslemos/Documents/csharp/SalaDeAula/obj/Debug/net10.0/SalaDeAula.pdb
 /home/lucaslemos/Documents/csharp/SalaDeAula/obj/Debug/net10.0/SalaDeAula.genruntimeconfig.cache
 /home/lucaslemos/Documents/csharp/SalaDeAula/obj/Debug/net10.0/ref/SalaDeAula.dll
+/home/lucaslemos/Documents/csharp/SalaDeAula/obj/Debug/net10.0/SalaDeAula.sourcelink.json

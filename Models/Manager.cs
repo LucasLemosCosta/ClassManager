@@ -56,11 +56,11 @@ namespace Models
             {
 
                 case "C":
-                    CreateClassroomPainel(classrooms);
+                    CreateClassroomPanel(classrooms);
                     break;
 
                 case "M":
-                    ModifyClassroomPainel(classrooms);
+                    ModifyClassroomPanel(classrooms);
                     break;
 
                 case "R":
@@ -68,13 +68,13 @@ namespace Models
                     break;
 
                 case "V":
-                    ListClassPainel(classrooms);
+                    ListClassPanel(classrooms);
                     break;
             }
 
         }
 
-        private void CreateClassroomPainel(List<Classroom> classrooms)
+        private void CreateClassroomPanel(List<Classroom> classrooms)
         {
 
             Console.WriteLine("==============================================");
@@ -91,7 +91,7 @@ namespace Models
                 Console.WriteLine("Coloque uma informação valida");
             }
         }
-        private void ModifyClassroomPainel(List<Classroom> classrooms)
+        private void ModifyClassroomPanel(List<Classroom> classrooms)
         {
             Console.WriteLine("==============================================");
             Console.WriteLine("Aba de Modificação de Sala");
@@ -117,35 +117,50 @@ namespace Models
 
             if (indexClassroom != -1)
             {
-                Console.WriteLine("==============================================");
-                Console.WriteLine("Aba de adicionar ou remover alunos");
-                Console.WriteLine("Alunos no Sistema:");
-                for (int i = 0; i < classrooms[indexClassroom].AmountStudant(); i++)
-                {
-                    Console.WriteLine($" -> Estudante {i} - {classrooms[indexClassroom].GetStudentByIndex(i)}");
-                }
-
-                Console.WriteLine("[A]dicionar Aluno ou [R]emover Aluno");
-                option = Console.ReadLine() ?? string.Empty;
-                if (option.ToUpper().StartsWith("A"))
-                {
-                    AddStudent(classrooms, indexClassroom);
-                }
-                else if (option.ToUpper().StartsWith("R") && classrooms[indexClassroom].AmountStudant() > 0)
-                {
-                    RemoveStudent(classrooms, indexClassroom);
-                }
+                AddAndRemoveStudentPanel(classrooms,indexClassroom);
             }
             else
             {
                 Console.WriteLine("Sala não encontrada");
             }
         }
-        private void ListClassPainel(List<Classroom> classrooms)
+
+        private void AddAndRemoveStudentPanel(List<Classroom> classrooms,int indexClassroom)
+        {
+            Console.WriteLine("==============================================");
+            Console.WriteLine("Aba de adicionar ou remover alunos");
+            Console.WriteLine("Alunos no Sistema:");
+            for (int i = 0; i < classrooms[indexClassroom].AmountStudant(); i++)
+            {
+                Console.WriteLine($" -> Estudante {i} - {classrooms[indexClassroom].GetStudentByIndex(i)}");
+            }
+
+            Console.WriteLine("[A]dicionar Aluno , [R]emover Aluno ou [S]air");
+            option = Console.ReadLine() ?? string.Empty;
+            if (option.ToUpper().StartsWith("A"))
+            {
+                AddStudent(classrooms, indexClassroom);
+            }
+            else if (option.ToUpper().StartsWith("R") && classrooms[indexClassroom].AmountStudant() > 0)
+            {
+                RemoveStudent(classrooms, indexClassroom);
+            }
+
+            Console.WriteLine("Deseja Adicionar ou remover algum aluno?");
+            Console.WriteLine("[S]im ou [N]ão");
+            option = Console.ReadLine() ?? string.Empty;
+            if(option.ToUpper().StartsWith("S"))
+            {
+                AddAndRemoveStudentPanel(classrooms,indexClassroom);
+            }
+
+        }
+
+        private void ListClassPanel(List<Classroom> classrooms)
         {
             Console.WriteLine("==============================================");
             Console.WriteLine("Salas Registradas: ");
-            foreach(Classroom cr in classrooms)
+            foreach (Classroom cr in classrooms)
             {
                 Console.WriteLine($" -> {cr.ClassRoomName}");
             }
