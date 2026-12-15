@@ -8,6 +8,8 @@ namespace Models
         private bool firstTime = true;
         private string option = string.Empty;
 
+
+        #region Painels
         public void MainPage(List<Classroom> classrooms)
         {
 
@@ -47,18 +49,18 @@ namespace Models
             Console.WriteLine("==============================================");
             Console.WriteLine("Painel de Opções");
             Console.WriteLine("1 - [C]riar Sala \n\r2 - [M]odificar Sala \n\r3 - [R]esultado da Sala \n\r4 - [V]er Salas");
-            Console.WriteLine("==============================================");
+            Console.Write("Digite a letra da opção para continuar: ");
             option = Console.ReadLine() ?? "";
             //TODO Adicionar os métodos de opção 
             switch (option.ToUpper())
             {
 
                 case "C":
-                    CreateClassroom(classrooms);
+                    CreateClassroomPainel(classrooms);
                     break;
 
                 case "M":
-                    ModifyClassroom(classrooms);
+                    ModifyClassroomPainel(classrooms);
                     break;
 
                 case "R":
@@ -66,13 +68,13 @@ namespace Models
                     break;
 
                 case "V":
-                    //* Ver salas 
+                    ListClassPainel(classrooms);
                     break;
             }
 
         }
 
-        private void CreateClassroom(List<Classroom> classrooms)
+        private void CreateClassroomPainel(List<Classroom> classrooms)
         {
 
             Console.WriteLine("==============================================");
@@ -88,10 +90,8 @@ namespace Models
                 Console.WriteLine("Erro: " + error.Message);
                 Console.WriteLine("Coloque uma informação valida");
             }
-            Console.WriteLine("==============================================");
         }
-
-        private void ModifyClassroom(List<Classroom> classrooms)
+        private void ModifyClassroomPainel(List<Classroom> classrooms)
         {
             Console.WriteLine("==============================================");
             Console.WriteLine("Aba de Modificação de Sala");
@@ -135,14 +135,26 @@ namespace Models
                 {
                     RemoveStudent(classrooms, indexClassroom);
                 }
-                Console.WriteLine("==============================================");
             }
             else
             {
                 Console.WriteLine("Sala não encontrada");
             }
         }
+        private void ListClassPainel(List<Classroom> classrooms)
+        {
+            Console.WriteLine("==============================================");
+            Console.WriteLine("Salas Registradas: ");
+            foreach(Classroom cr in classrooms)
+            {
+                Console.WriteLine($" -> {cr.ClassRoomName}");
+            }
+            Console.Write("Aperte Enter Para Continuar: ");
+            Console.ReadLine();
+        }
+        #endregion
 
+        #region FunctionsPage
         private void AddStudent(List<Classroom> classrooms, int indexClassroom)
         {
             try
@@ -175,6 +187,7 @@ namespace Models
             }
 
         }
+        #endregion
     }
 
 }
