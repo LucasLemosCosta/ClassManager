@@ -16,11 +16,8 @@ namespace Models
 
         public void AddStudent(string nameStudent) => students.Add(new Student(nameStudent, ClassRoomName));
 
-        public void RemoveStudent(string nameStudent) =>
-            Console.WriteLine(students.Remove(students.Find(x => x.Name == nameStudent)) ?
-                "Aluno Removido" :
-                "Aluno Inexistente"
-            );
+        public bool RemoveStudent(string nameStudent) => students.Remove(students.Find(x => x.Name.ToUpper() == nameStudent.ToUpper()));
+     
 
         public int AmountStudant() => students.Count();
         public string GetStudentByIndex(int index) => students[index].Name;

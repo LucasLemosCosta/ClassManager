@@ -192,8 +192,11 @@ namespace Models
             {
                 Console.Write("Digite o nome do Estudante: ");
                 string nameStudent = Console.ReadLine() ?? string.Empty;
-                classrooms[indexClassroom].RemoveStudent(nameStudent);
-                Console.WriteLine($"Aluno : {nameStudent} removido da sala {classrooms[indexClassroom].ClassRoomName}");
+                bool wasRemove = classrooms[indexClassroom].RemoveStudent(nameStudent);
+                if(wasRemove)
+                    Console.WriteLine($"Aluno : {nameStudent} removido da sala {classrooms[indexClassroom].ClassRoomName}");
+                else
+                    Console.WriteLine("Aluno não encontrado");
             }
             catch (Exception error)
             {
