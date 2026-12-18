@@ -48,7 +48,7 @@ namespace Models
             option = string.Empty;
             Console.WriteLine("==============================================");
             Console.WriteLine("Painel de Opções");
-            Console.WriteLine("1 - [C]riar Sala \n\r2 - [M]odificar Sala \n\r3 - [R]esultado da Sala \n\r4 - [V]er Salas");
+            Console.WriteLine("1 - [C]riar Sala \n\r2 - [G]erenciar alunos \n\r3 - [R]esultado da Sala \n\r4 - [V]er Salas");
             Console.Write("Digite a letra da opção para continuar: ");
             option = Console.ReadLine() ?? "";
             //TODO Adicionar os métodos de opção 
@@ -59,7 +59,7 @@ namespace Models
                     CreateClassroomPanel(classrooms);
                     break;
 
-                case "M":
+                case "G":
                     ModifyClassroomPanel(classrooms);
                     break;
 
@@ -117,7 +117,7 @@ namespace Models
 
             if (indexClassroom != -1)
             {
-                AddAndRemoveStudentPanel(classrooms,indexClassroom);
+                StudentManagement(classrooms,indexClassroom);
             }
             else
             {
@@ -125,17 +125,17 @@ namespace Models
             }
         }
 
-        private void AddAndRemoveStudentPanel(List<Classroom> classrooms,int indexClassroom)
+        private void StudentManagement(List<Classroom> classrooms,int indexClassroom)
         {
             Console.WriteLine("==============================================");
-            Console.WriteLine("Aba de adicionar ou remover alunos");
+            Console.WriteLine("Aba de adicionar,remover e atribuir nota alunos");
             Console.WriteLine("Alunos no Sistema:");
             for (int i = 0; i < classrooms[indexClassroom].AmountStudant(); i++)
             {
                 Console.WriteLine($" -> Estudante {i} - {classrooms[indexClassroom].GetStudentByIndex(i)}");
             }
 
-            Console.WriteLine("[A]dicionar Aluno , [R]emover Aluno ou [S]air");
+            Console.WriteLine("[A]dicionar Aluno , [R]emover Aluno, [N]ota do aluno [S]air");
             option = Console.ReadLine() ?? string.Empty;
             if (option.ToUpper().StartsWith("A"))
             {
@@ -145,13 +145,17 @@ namespace Models
             {
                 RemoveStudent(classrooms, indexClassroom);
             }
+            else if(option.ToUpper().StartsWith("N"))
+            {
+               ApplyNote(classrooms,indexClassroom); 
+            }
 
             Console.WriteLine("Deseja Adicionar ou remover algum aluno?");
             Console.WriteLine("[S]im ou [N]ão");
             option = Console.ReadLine() ?? string.Empty;
             if(option.ToUpper().StartsWith("S"))
             {
-                AddAndRemoveStudentPanel(classrooms,indexClassroom);
+                StudentManagement(classrooms,indexClassroom);
             }
 
         }
@@ -169,7 +173,7 @@ namespace Models
         }
         #endregion
 
-        #region FunctionsPage
+        #region FunctionsPageor(int i = 0; i < students[index];
         private void AddStudent(List<Classroom> classrooms, int indexClassroom)
         {
             try
@@ -204,6 +208,21 @@ namespace Models
                 Console.WriteLine("Coloque uma informação valida");
             }
 
+        }
+
+        private void ApplyNote(List<Classroom> classrooms, int indexClassroom)
+        {
+            Console.Write("Digite o nome do Estudante: ");
+            try
+            {    
+                string nameStudent = Console.ReadLine() ?? string.Empty;
+                classrooms[indexClassroom].ApplyNoteOfStudentByName(nameStudent);
+            }
+            catch(Exception error)
+            {
+                Console.WriteLine("Error: " + error.Message);
+            }
+            
         }
         #endregion
     }
